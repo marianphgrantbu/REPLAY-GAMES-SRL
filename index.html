@@ -1,0 +1,947 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>REPLAY GAMES SRL | Interactive 3D Systems & Native Apple Silicon Engineering</title>
+    <meta name="description" content="REPLAY GAMES SRL (replaygames.click) is an Italian interactive entertainment engineering, real-time 3D Metal rendering, and iOS/iPadOS software development studio based in Casoria (NA), Italy.">
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Space Grotesk', 'sans-serif'],
+                    },
+                    colors: {
+                        replay: {
+                            bg: '#040711',
+                            card: '#0b1121',
+                            surface: '#131c34',
+                            border: '#1e293b',
+                            accent: '#38bdf8', /* Replay Sky Cyan */
+                            accent2: '#6366f1', /* Deterministic Indigo */
+                            textMuted: '#94a3b8',
+                            textWhite: '#f8fafc'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            background-color: #040711;
+            color: #f8fafc;
+        }
+        .bg-studio-grid {
+            background-image: 
+                linear-gradient(rgba(56, 189, 248, 0.045) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(99, 102, 241, 0.035) 1px, transparent 1px);
+            background-size: 44px 44px;
+            background-attachment: fixed;
+        }
+        .spa-view {
+            display: none;
+            opacity: 0;
+            transition: opacity 0.25s ease-in-out;
+        }
+        .spa-view.active {
+            display: block;
+            opacity: 1;
+        }
+        .form-input {
+            width: 100%;
+            padding: 0.875rem 1.15rem;
+            border-radius: 0.625rem;
+            border: 1px solid #1e293b;
+            background-color: #040711;
+            color: #f8fafc;
+            transition: all 0.2s;
+        }
+        .form-input:focus {
+            outline: none;
+            border-color: #38bdf8;
+            box-shadow: 0 0 0 2px rgba(56, 189, 248, 0.22);
+        }
+        .text-gradient {
+            background: linear-gradient(135deg, #38bdf8 0%, #818cf8 55%, #34d399 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .faq-content {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease-out;
+        }
+        .filter-btn.active {
+            background-color: #38bdf8;
+            color: #040711;
+            border-color: #38bdf8;
+        }
+    </style>
+</head>
+<body class="antialiased min-h-screen flex flex-col bg-studio-grid relative">
+
+    <!-- Top Corporate Verification Bar -->
+    <div class="bg-replay-card/95 border-b border-replay-border/80 text-xs text-replay-textMuted py-2 px-6 relative z-50">
+        <div class="max-w-7xl mx-auto flex flex-col sm:flex-row justify-between items-center gap-2">
+            <div class="flex items-center space-x-3">
+                <span class="inline-block w-2 h-2 rounded-full bg-emerald-400 shadow-[0_0_8px_rgba(52,211,153,0.8)]"></span>
+                <span class="font-medium text-replay-textWhite">REPLAY GAMES SRL</span>
+                <span class="hidden md:inline text-replay-border">|</span>
+                <span class="hidden md:inline font-mono">D-U-N-S®: 339585821</span>
+                <span class="hidden lg:inline text-replay-border">|</span>
+                <span class="hidden lg:inline">Casoria (NA), Italy</span>
+            </div>
+            <div class="flex items-center space-x-4 font-mono">
+                <span>replaygames.click</span>
+                <span class="text-replay-border">•</span>
+                <a href="mailto:admin@replaygames.click" class="text-replay-accent hover:underline">admin@replaygames.click</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Navigation -->
+    <nav class="sticky top-0 w-full z-40 bg-replay-bg/90 backdrop-blur-xl border-b border-replay-border transition-all duration-300" id="navbar">
+        <div class="max-w-7xl mx-auto px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <a href="#home" class="flex items-center group relative z-10">
+                    <div class="w-10 h-10 border border-replay-accent/40 bg-gradient-to-br from-replay-accent/20 to-replay-accent2/20 rounded-lg flex items-center justify-center mr-3 group-hover:scale-105 transition-transform shadow-[0_0_15px_rgba(56,189,248,0.18)]">
+                        <svg class="w-6 h-6 text-replay-accent" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"></path></svg>
+                    </div>
+                    <div>
+                        <span class="font-display font-bold text-lg sm:text-xl tracking-widest text-replay-textWhite uppercase block leading-none">Replay Games</span>
+                        <span class="text-[10px] font-mono tracking-widest text-replay-textMuted uppercase">Deterministic 3D &amp; Metal Runtimes</span>
+                    </div>
+                </a>
+                
+                <!-- Desktop Menu -->
+                <div class="hidden lg:flex items-center space-x-7 relative z-10">
+                    <a href="#about" class="nav-scroll-link text-xs font-semibold text-replay-textMuted hover:text-replay-textWhite uppercase tracking-widest transition-colors">Studio</a>
+                    <a href="#services" class="nav-scroll-link text-xs font-semibold text-replay-textMuted hover:text-replay-textWhite uppercase tracking-widest transition-colors">Capabilities</a>
+                    <a href="#projects" class="nav-scroll-link text-xs font-semibold text-replay-textMuted hover:text-replay-textWhite uppercase tracking-widest transition-colors">Software</a>
+                    <a href="#registry" class="nav-scroll-link text-xs font-semibold text-replay-textMuted hover:text-replay-textWhite uppercase tracking-widest transition-colors">Registry</a>
+                    <a href="#support" class="text-xs font-semibold text-replay-textMuted hover:text-replay-textWhite uppercase tracking-widest transition-colors">Support</a>
+                    <a href="#support" class="px-5 py-2.5 rounded-lg bg-replay-textWhite text-replay-bg text-xs font-bold uppercase tracking-widest hover:bg-replay-accent hover:text-replay-bg transition-colors">
+                        Partner Portal
+                    </a>
+                </div>
+
+                <!-- Mobile Menu Button -->
+                <div class="lg:hidden flex items-center relative z-10">
+                    <button id="mobileMenuBtn" class="text-replay-textMuted hover:text-white transition-colors p-2" aria-label="Toggle Menu">
+                        <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M4 7h16M4 12h16M4 17h16"></path></svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Mobile Menu Dropdown -->
+        <div id="mobileMenu" class="hidden lg:hidden bg-replay-card border-b border-replay-border relative z-10 shadow-2xl">
+            <div class="px-4 pt-2 pb-4 space-y-1">
+                <a href="#about" class="nav-scroll-link block px-4 py-3 text-xs font-semibold text-replay-textMuted hover:text-white uppercase tracking-widest border-b border-replay-border/50">Studio Overview</a>
+                <a href="#services" class="nav-scroll-link block px-4 py-3 text-xs font-semibold text-replay-textMuted hover:text-white uppercase tracking-widest border-b border-replay-border/50">Capabilities</a>
+                <a href="#projects" class="nav-scroll-link block px-4 py-3 text-xs font-semibold text-replay-textMuted hover:text-white uppercase tracking-widest border-b border-replay-border/50">Software Suite</a>
+                <a href="#registry" class="nav-scroll-link block px-4 py-3 text-xs font-semibold text-replay-textMuted hover:text-white uppercase tracking-widest border-b border-replay-border/50">Corporate Registry</a>
+                <a href="#support" class="block px-4 py-3 text-xs font-semibold text-replay-textMuted hover:text-white uppercase tracking-widest border-b border-replay-border/50">Enterprise Support</a>
+                <a href="#privacy" class="block px-4 py-3 text-xs font-semibold text-replay-textMuted hover:text-white uppercase tracking-widest border-b border-replay-border/50">Privacy Policy</a>
+                <a href="#terms" class="block px-4 py-3 text-xs font-semibold text-replay-textMuted hover:text-white uppercase tracking-widest">Terms of Service</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content Container -->
+    <main class="flex-grow relative z-10">
+        
+        <!-- ==================== HOME VIEW ==================== -->
+        <div id="view-home" class="spa-view active">
+            
+            <!-- Hero Section -->
+            <section class="py-20 lg:py-28 px-6">
+                <div class="max-w-6xl mx-auto">
+                    <div class="text-center max-w-4xl mx-auto">
+                        <div class="inline-flex items-center px-4 py-1.5 rounded-full border border-replay-accent/40 bg-replay-accent/10 text-replay-accent text-xs font-bold tracking-widest uppercase mb-8 shadow-[0_0_15px_rgba(56,189,248,0.12)]">
+                            Casoria (Napoli), Italy • Deterministic 3D Simulation &amp; Native Metal Engineering
+                        </div>
+                        <h1 class="font-display font-extrabold text-4xl sm:text-6xl lg:text-7xl text-white leading-tight mb-8">
+                            Deterministic Replay &amp; <br/>
+                            <span class="text-gradient">3D Interactive Systems.</span>
+                        </h1>
+                        <p class="text-lg md:text-xl text-replay-textMuted max-w-3xl mx-auto font-light leading-relaxed mb-10">
+                            <strong>REPLAY GAMES SRL</strong> (<span class="text-replay-textWhite font-mono text-base">replaygames.click</span>) is an Italian interactive entertainment and software engineering studio headquartered in Casoria, Campania. We build Metal 3 graphics runtimes, frame-accurate state-replay middleware, and ARKit spatial gameplay frameworks for iOS and iPadOS.
+                        </p>
+                        <div class="flex flex-col sm:flex-row justify-center items-center gap-4">
+                            <a href="#projects" class="nav-scroll-link w-full sm:w-auto px-8 py-4 rounded-xl bg-gradient-to-r from-replay-accent to-indigo-500 text-replay-bg font-bold text-xs uppercase tracking-widest hover:opacity-95 transition-all shadow-lg">
+                                Explore Software Suite
+                            </a>
+                            <a href="#registry" class="nav-scroll-link w-full sm:w-auto px-8 py-4 rounded-xl bg-replay-card border border-replay-border text-white font-bold text-xs uppercase tracking-widest hover:border-replay-accent/60 transition-all">
+                                Verify Corporate Registry
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- Key Studio Metrics -->
+                    <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6 mt-20">
+                        <div class="bg-replay-card/90 border border-replay-border p-6 rounded-2xl text-center">
+                            <p class="text-xs font-bold text-replay-accent uppercase tracking-widest mb-2">Headquarters</p>
+                            <p class="font-display text-xl sm:text-2xl font-bold text-white">Casoria, 80026</p>
+                            <p class="text-xs text-replay-textMuted mt-1">Campania, Italy</p>
+                        </div>
+                        <div class="bg-replay-card/90 border border-replay-border p-6 rounded-2xl text-center">
+                            <p class="text-xs font-bold text-replay-accent2 uppercase tracking-widest mb-2">Core Stack</p>
+                            <p class="font-display text-xl sm:text-2xl font-bold text-white">Metal 3 &amp; ARKit</p>
+                            <p class="text-xs text-replay-textMuted mt-1">iOS / iPadOS Native</p>
+                        </div>
+                        <div class="bg-replay-card/90 border border-replay-border p-6 rounded-2xl text-center">
+                            <p class="text-xs font-bold text-emerald-400 uppercase tracking-widest mb-2">D-U-N-S® Verified</p>
+                            <p class="font-mono text-xl sm:text-2xl font-bold text-white">339585821</p>
+                            <p class="text-xs text-replay-textMuted mt-1">Registered Italian SRL</p>
+                        </div>
+                        <div class="bg-replay-card/90 border border-replay-border p-6 rounded-2xl text-center">
+                            <p class="text-xs font-bold text-replay-accent uppercase tracking-widest mb-2">Data Governance</p>
+                            <p class="font-display text-xl sm:text-2xl font-bold text-white">EU GDPR</p>
+                            <p class="text-xs text-replay-textMuted mt-1">Privacy-by-Design</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Studio Overview & Practice (#about) -->
+            <section id="about" class="py-24 px-6 border-t border-replay-border bg-replay-bg/85 backdrop-blur-sm">
+                <div class="max-w-7xl mx-auto">
+                    <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
+                        <div class="lg:col-span-6">
+                            <p class="text-xs font-bold text-replay-accent uppercase tracking-widest mb-3">About the Studio</p>
+                            <h2 class="font-display text-3xl sm:text-5xl font-bold text-white mb-6 leading-tight">
+                                Frame-Accurate Simulation &amp; Native Apple Silicon Engineering.
+                            </h2>
+                            <div class="space-y-5 text-replay-textMuted text-base leading-relaxed">
+                                <p>
+                                    Headquartered at Via Nazionale delle Puglie 178 in Casoria (Metropolitan City of Naples), <strong>REPLAY GAMES SRL</strong> is an interactive software development and game engineering studio dedicated to crafting responsive 3D interactive applications, deterministic state-replay systems, and spatial simulations for Apple platforms.
+                                </p>
+                                <p>
+                                    Heavy cross-platform engines often introduce memory overhead, thermal throttling, and non-deterministic physics drift across portable hardware. Our Campania engineering team develops native Swift 6, C++20, and Metal 3 compute architectures calibrated directly for Apple Silicon unified memory, tile-based deferred rendering (TBDR), and ProMotion 120Hz displays.
+                                </p>
+                                <p>
+                                    Alongside our internal interactive titles, REPLAY GAMES SRL delivers B2B technical co-development, compact input-stream replay SDKs, and EU GDPR-aligned session synchronization services for partner studios, cultural venues, and interactive exhibition operators across Italy and Europe.
+                                </p>
+                            </div>
+                        </div>
+
+                        <div class="lg:col-span-6 space-y-6">
+                            <div class="bg-replay-card border border-replay-border p-7 rounded-2xl">
+                                <div class="flex items-start">
+                                    <div class="w-10 h-10 rounded-lg bg-replay-accent/10 border border-replay-accent/30 flex items-center justify-center text-replay-accent font-display font-bold mr-4 flex-shrink-0">01</div>
+                                    <div>
+                                        <h3 class="font-display text-xl font-bold text-white mb-2">Metal 3 &amp; ProMotion Frame Pacing</h3>
+                                        <p class="text-replay-textMuted text-sm leading-relaxed">
+                                            GPU-driven scene graphs utilizing MetalFX upscaling, ASTC texture streaming, and pre-compiled binary shader archives to reduce runtime stutter on iPhone and iPad Pro.
+                                        </p>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="bg-replay-card border border-replay-border p-7 rounded-2xl">
+                                <div class="flex items-start">
+                                    <div class="w-10 h-10 rounded-lg bg-replay-accent2/10 border border-replay-accent2/30 flex items-center justify-center text-replay-accent2 font-display font-bold mr-4 flex-shrink-0">02</div>
+                                    <div>
+                                        <h3 class="font-display text-xl font-bold text-white mb-2">Deterministic Input-Stream Replay &amp; Rollback</h3>
+                                        <p class="text-replay-textMuted text-sm leading-relaxed">
+                                            Fixed-point rigid-body simulation loops and compact delta-snapshot buffers enabling instant 3D camera scrubbing, QA regression playback, and low-bandwidth multiplayer rollback.
+                                        </p>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="bg-replay-card border border-replay-border p-7 rounded-2xl">
+                                <div class="flex items-start">
+                                    <div class="w-10 h-10 rounded-lg bg-emerald-500/10 border border-emerald-500/30 flex items-center justify-center text-emerald-400 font-display font-bold mr-4 flex-shrink-0">03</div>
+                                    <div>
+                                        <h3 class="font-display text-xl font-bold text-white mb-2">ARKit Spatial Arenas &amp; CloudKit Continuity</h3>
+                                        <p class="text-replay-textMuted text-sm leading-relaxed">
+                                            LiDAR-assisted environment meshing, RealityKit lighting estimation, and conflict-resilient CloudKit save containers enabling smooth session handoff across iOS and iPadOS devices.
+                                        </p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Core Capabilities & Services (#services) -->
+            <section id="services" class="py-24 px-6 border-t border-replay-border">
+                <div class="max-w-7xl mx-auto">
+                    <div class="mb-16 max-w-3xl">
+                        <p class="text-xs font-bold text-replay-accent2 uppercase tracking-widest mb-3">Core Competencies</p>
+                        <h2 class="font-display text-3xl sm:text-5xl font-bold text-white mb-4">Interactive Engineering Capabilities</h2>
+                        <p class="text-replay-textMuted text-lg">Full-cycle interactive application engineering, 3D graphics R&amp;D, and enterprise deployment across the Apple ecosystem.</p>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                        <div class="bg-replay-card border border-replay-border p-7 rounded-2xl flex flex-col justify-between hover:border-replay-accent/40 transition-colors">
+                            <div>
+                                <div class="w-12 h-12 rounded-xl bg-replay-bg border border-replay-border flex items-center justify-center text-replay-accent mb-6">
+                                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M14.752 11.168l-3.197-2.132A1 1 0 0010 9.87v4.263a1 1 0 001.555.832l3.197-2.132a1 1 0 000-1.664z"></path><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                                </div>
+                                <h3 class="font-display text-xl font-bold text-white mb-3">Native iOS &amp; iPadOS Titles</h3>
+                                <p class="text-replay-textMuted text-sm leading-relaxed mb-6">
+                                    Design and engineering of responsive 3D interactive applications integrating Game Controller APIs, ReplayKit capture hooks, Spatial Audio, and Core Haptics.
+                                </p>
+                            </div>
+                            <div class="pt-4 border-t border-replay-border/60 text-xs font-mono text-replay-accent">
+                                Swift 6 • Metal 3 • ReplayKit
+                            </div>
+                        </div>
+
+                        <div class="bg-replay-card border border-replay-border p-7 rounded-2xl flex flex-col justify-between hover:border-replay-accent/40 transition-colors">
+                            <div>
+                                <div class="w-12 h-12 rounded-xl bg-replay-bg border border-replay-border flex items-center justify-center text-replay-accent2 mb-6">
+                                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path></svg>
+                                </div>
+                                <h3 class="font-display text-xl font-bold text-white mb-3">3D Asset &amp; Shader Pipelines</h3>
+                                <p class="text-replay-textMuted text-sm leading-relaxed mb-6">
+                                    Automated USDZ/glTF mesh decimation, PBR material baking, and custom Metal Shading Language (MSL) compute kernels for mobile GPUs.
+                                </p>
+                            </div>
+                            <div class="pt-4 border-t border-replay-border/60 text-xs font-mono text-replay-accent2">
+                                MSL • RealityKit • USDZ
+                            </div>
+                        </div>
+
+                        <div class="bg-replay-card border border-replay-border p-7 rounded-2xl flex flex-col justify-between hover:border-replay-accent/40 transition-colors">
+                            <div>
+                                <div class="w-12 h-12 rounded-xl bg-replay-bg border border-replay-border flex items-center justify-center text-emerald-400 mb-6">
+                                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M21 12a9 9 0 01-9 9m9-9a9 9 0 00-9-9m9 9H3m9 9a9 9 0 01-9-9m9 9c1.657 0 3-4.03 3-9s-1.343-9-3-9m0 18c-1.657 0-3-4.03-3-9s1.343-9 3-9m-9 9a9 9 0 019-9"></path></svg>
+                                </div>
+                                <h3 class="font-display text-xl font-bold text-white mb-3">Rollback &amp; Session Sync</h3>
+                                <p class="text-replay-textMuted text-sm leading-relaxed mb-6">
+                                    Low-jitter state synchronization, local MultipeerConnectivity arenas, and CloudKit progression storage engineered for European networks.
+                                </p>
+                            </div>
+                            <div class="pt-4 border-t border-replay-border/60 text-xs font-mono text-emerald-400">
+                                QUIC / UDP • CloudKit • TLS 1.3
+                            </div>
+                        </div>
+
+                        <div class="bg-replay-card border border-replay-border p-7 rounded-2xl flex flex-col justify-between hover:border-replay-accent/40 transition-colors">
+                            <div>
+                                <div class="w-12 h-12 rounded-xl bg-replay-bg border border-replay-border flex items-center justify-center text-amber-400 mb-6">
+                                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"></path></svg>
+                                </div>
+                                <h3 class="font-display text-xl font-bold text-white mb-3">QA &amp; EU GDPR Telemetry</h3>
+                                <p class="text-replay-textMuted text-sm leading-relaxed mb-6">
+                                    Deterministic input-replay QA harnesses, TestFlight cohort orchestration, Apple Business Manager B2B delivery, and anonymized crash diagnostics.
+                                </p>
+                            </div>
+                            <div class="pt-4 border-t border-replay-border/60 text-xs font-mono text-amber-400">
+                                XCTest • TestFlight • EU GDPR
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Software & Engineering Suite (#projects) -->
+            <section id="projects" class="py-24 px-6 border-t border-replay-border bg-replay-bg/85 backdrop-blur-sm">
+                <div class="max-w-7xl mx-auto">
+                    <div class="flex flex-col lg:flex-row lg:items-end justify-between mb-12 gap-6">
+                        <div>
+                            <p class="text-xs font-bold text-replay-accent uppercase tracking-widest mb-3">Proprietary Technology</p>
+                            <h2 class="font-display text-3xl sm:text-5xl font-bold text-white mb-3">Interactive &amp; Engine Software Suite</h2>
+                            <p class="text-replay-textMuted text-lg max-w-2xl">Core graphics runtimes, deterministic replay SDKs, and spatial ARKit frameworks engineered and maintained by REPLAY GAMES SRL.</p>
+                        </div>
+
+                        <!-- Interactive Filter Controls -->
+                        <div class="flex flex-wrap gap-2" id="projectFilters">
+                            <button data-filter="all" class="filter-btn active px-4 py-2 rounded-lg border border-replay-border text-xs font-bold uppercase tracking-wider transition-colors">All Systems (4)</button>
+                            <button data-filter="engine" class="filter-btn px-4 py-2 rounded-lg border border-replay-border text-replay-textMuted hover:text-white text-xs font-bold uppercase tracking-wider transition-colors">Engine &amp; Spatial</button>
+                            <button data-filter="network" class="filter-btn px-4 py-2 rounded-lg border border-replay-border text-replay-textMuted hover:text-white text-xs font-bold uppercase tracking-wider transition-colors">Replay &amp; Network</button>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-8" id="projectGrid">
+                        <!-- App 1 -->
+                        <div data-category="engine" class="project-card bg-replay-card border border-replay-border p-8 rounded-2xl hover:border-replay-accent/50 transition-all duration-300 shadow-lg flex flex-col justify-between">
+                            <div>
+                                <div class="flex justify-between items-start mb-6">
+                                    <div class="w-14 h-14 bg-replay-bg border border-replay-border rounded-xl flex items-center justify-center text-replay-accent">
+                                        <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M14 10l-2 1m0 0l-2-1m2 1v2.5M20 7l-2 1m2-1l-2-1m2 1v2.5M14 4l-2-1-2 1M4 7l2-1M4 7l2 1M4 7v2.5M12 21l-2-1m2 1l2-1m-2 1v-2.5M6 18l-2-1v-2.5M18 18l2-1v-2.5"></path></svg>
+                                    </div>
+                                    <span class="inline-flex items-center px-3.5 py-1.5 bg-emerald-950/50 text-emerald-400 border border-emerald-500/30 text-xs font-bold uppercase tracking-wider rounded-full">
+                                        <span class="w-2 h-2 rounded-full bg-emerald-400 mr-2"></span> Production Runtime
+                                    </span>
+                                </div>
+                                <h3 class="font-display text-3xl font-bold text-white mb-3">ReplayCore Metal Engine</h3>
+                                <p class="text-replay-textMuted text-base leading-relaxed mb-6">
+                                    A modular 3D interactive rendering and fixed-timestep rigid-body simulation runtime written natively for Apple Metal 3. Supports GPU-driven occlusion culling, dynamic PBR reflections, and 120Hz frame pacing across iPhone and iPad Pro hardware.
+                                </p>
+                            </div>
+                            <div class="pt-5 border-t border-replay-border/70 flex flex-wrap justify-between items-center gap-2 text-xs text-replay-textMuted font-mono">
+                                <span>Platform: iOS 17.0+ / iPadOS 17.0+</span>
+                                <span class="text-replay-accent">v2.8 Core Runtime</span>
+                            </div>
+                        </div>
+
+                        <!-- App 2 -->
+                        <div data-category="network" class="project-card bg-replay-card border border-replay-border p-8 rounded-2xl hover:border-replay-accent2/50 transition-all duration-300 shadow-lg flex flex-col justify-between">
+                            <div>
+                                <div class="flex justify-between items-start mb-6">
+                                    <div class="w-14 h-14 bg-replay-bg border border-replay-border rounded-xl flex items-center justify-center text-replay-accent2">
+                                        <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"></path></svg>
+                                    </div>
+                                    <span class="inline-flex items-center px-3.5 py-1.5 bg-sky-950/50 text-sky-400 border border-sky-500/30 text-xs font-bold uppercase tracking-wider rounded-full">
+                                        <span class="w-2 h-2 rounded-full bg-sky-400 mr-2"></span> Core Infrastructure
+                                    </span>
+                                </div>
+                                <h3 class="font-display text-3xl font-bold text-white mb-3">ChronoStream Replay SDK</h3>
+                                <p class="text-replay-textMuted text-base leading-relaxed mb-6">
+                                    Our deterministic state-recording, rollback netcode, and progression synchronization framework. Serializes kilobyte-scale input streams alongside TLS 1.3 / QUIC transport and CloudKit conflict resolution for instant 3D session playback.
+                                </p>
+                            </div>
+                            <div class="pt-5 border-t border-replay-border/70 flex flex-wrap justify-between items-center gap-2 text-xs text-replay-textMuted font-mono">
+                                <span>Architecture: QUIC / CloudKit / Swift 6</span>
+                                <span class="text-replay-accent2">SDK v3.4</span>
+                            </div>
+                        </div>
+
+                        <!-- App 3 -->
+                        <div data-category="engine" class="project-card bg-replay-card border border-replay-border p-8 rounded-2xl hover:border-replay-accent/50 transition-all duration-300 shadow-lg flex flex-col justify-between">
+                            <div>
+                                <div class="flex justify-between items-start mb-6">
+                                    <div class="w-14 h-14 bg-replay-bg border border-replay-border rounded-xl flex items-center justify-center text-emerald-400">
+                                        <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M21 12a9 9 0 01-9 9m9-9a9 9 0 00-9-9m9 9H3m9 9a9 9 0 01-9-9m9 9c1.657 0 3-4.03 3-9s-1.343-9-3-9m0 18c-1.657 0-3-4.03-3-9s1.343-9 3-9m-9 9a9 9 0 019-9"></path></svg>
+                                    </div>
+                                    <span class="inline-flex items-center px-3.5 py-1.5 bg-amber-950/50 text-amber-400 border border-amber-500/30 text-xs font-bold uppercase tracking-wider rounded-full">
+                                        <span class="w-2 h-2 rounded-full bg-amber-400 mr-2"></span> Partner TestFlight
+                                    </span>
+                                </div>
+                                <h3 class="font-display text-3xl font-bold text-white mb-3">CampaniaSpatial AR Kit</h3>
+                                <p class="text-replay-textMuted text-base leading-relaxed mb-6">
+                                    A shared-space ARKit and RealityKit tabletop simulation toolkit for cooperative interactive experiences. Features LiDAR surface occlusion, local peer-to-peer world anchors, and directional Spatial Audio on iPadOS.
+                                </p>
+                            </div>
+                            <div class="pt-5 border-t border-replay-border/70 flex flex-wrap justify-between items-center gap-2 text-xs text-replay-textMuted font-mono">
+                                <span>Platform: iOS / iPadOS 17.0+ (LiDAR)</span>
+                                <span class="text-emerald-400">v1.9 Partner Build</span>
+                            </div>
+                        </div>
+
+                        <!-- App 4 -->
+                        <div data-category="network" class="project-card bg-replay-card border border-replay-border p-8 rounded-2xl hover:border-replay-accent2/50 transition-all duration-300 shadow-lg flex flex-col justify-between">
+                            <div>
+                                <div class="flex justify-between items-start mb-6">
+                                    <div class="w-14 h-14 bg-replay-bg border border-replay-border rounded-xl flex items-center justify-center text-purple-400">
+                                        <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M13 10V3L4 14h7v7l9-11h-7z"></path></svg>
+                                    </div>
+                                    <span class="inline-flex items-center px-3.5 py-1.5 bg-purple-950/50 text-purple-300 border border-purple-500/30 text-xs font-bold uppercase tracking-wider rounded-full">
+                                        <span class="w-2 h-2 rounded-full bg-purple-400 mr-2"></span> Active R&amp;D
+                                    </span>
+                                </div>
+                                <h3 class="font-display text-3xl font-bold text-white mb-3">CasoriaFrame Telemetry Bench</h3>
+                                <p class="text-replay-textMuted text-base leading-relaxed mb-6">
+                                    An internal Metal shader profiler and deterministic replay validator for iPadOS and macOS workstations. Verifies bitwise physics consistency, render-pass memory bandwidth, and thermal stability across A-series and M-series chips.
+                                </p>
+                            </div>
+                            <div class="pt-5 border-t border-replay-border/70 flex flex-wrap justify-between items-center gap-2 text-xs text-replay-textMuted font-mono">
+                                <span>Engine: Metal Performance Shaders</span>
+                                <span class="text-purple-400">Internal Studio Tool</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Selected Studio Engagements / Case Studies -->
+            <section class="py-24 px-6 border-t border-replay-border">
+                <div class="max-w-7xl mx-auto">
+                    <div class="mb-14">
+                        <p class="text-xs font-bold text-replay-accent2 uppercase tracking-widest mb-3">Applied Engineering</p>
+                        <h2 class="font-display text-3xl sm:text-4xl font-bold text-white mb-3">Selected Studio Projects &amp; Deployments</h2>
+                        <p class="text-replay-textMuted text-base max-w-2xl">Representative interactive 3D engineering, deterministic replay systems, and ARKit spatial deployments delivered from our Campania studio.</p>
+                    </div>
+
+                    <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+                        <div class="bg-replay-card border border-replay-border p-8 rounded-2xl">
+                            <span class="text-xs font-mono text-replay-accent uppercase tracking-widest">Case 01 • Spatial Exhibition</span>
+                            <h3 class="font-display text-2xl font-bold text-white mt-2 mb-4">Napoli Cultural AR Diorama</h3>
+                            <p class="text-replay-textMuted text-sm leading-relaxed mb-6">
+                                Built a synchronized multi-iPad ARKit interactive tabletop module for an educational exhibition in the Metropolitan City of Naples, enabling concurrent visitors to scrub timelines of 3D historical reconstructions.
+                            </p>
+                            <div class="text-xs font-mono text-replay-textWhite bg-replay-bg px-3 py-2 rounded border border-replay-border">
+                                Stack: CampaniaSpatial AR Kit + USDZ
+                            </div>
+                        </div>
+
+                        <div class="bg-replay-card border border-replay-border p-8 rounded-2xl">
+                            <span class="text-xs font-mono text-replay-accent2 uppercase tracking-widest">Case 02 • Apple Silicon Migration</span>
+                            <h3 class="font-display text-2xl font-bold text-white mt-2 mb-4">Metal 3 Deterministic Physics Port</h3>
+                            <p class="text-replay-textMuted text-sm leading-relaxed mb-6">
+                                Re-architected a cross-platform 3D tactics simulation onto native Metal 3 argument buffers and fixed-timestep replay buffers, reducing memory footprint and enabling instant 3D camera replay on iOS devices.
+                            </p>
+                            <div class="text-xs font-mono text-replay-textWhite bg-replay-bg px-3 py-2 rounded border border-replay-border">
+                                Stack: ReplayCore Metal Engine + Swift 6
+                            </div>
+                        </div>
+
+                        <div class="bg-replay-card border border-replay-border p-8 rounded-2xl">
+                            <span class="text-xs font-mono text-emerald-400 uppercase tracking-widest">Case 03 • Network Middleware</span>
+                            <h3 class="font-display text-2xl font-bold text-white mt-2 mb-4">EU-Resident Rollback Session Cluster</h3>
+                            <p class="text-replay-textMuted text-sm leading-relaxed mb-6">
+                                Deployed an EU-hosted deterministic input-stream synchronization and anonymized crash-telemetry backend aligned with EU GDPR data-minimization standards for TestFlight QA cohorts.
+                            </p>
+                            <div class="text-xs font-mono text-replay-textWhite bg-replay-bg px-3 py-2 rounded border border-replay-border">
+                                Stack: ChronoStream Replay SDK + CloudKit
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Corporate Registry & Domain Verification (#registry) -->
+            <section id="registry" class="py-24 px-6 border-t border-replay-border bg-replay-bg/90">
+                <div class="max-w-5xl mx-auto">
+                    <div class="mb-10 text-center md:text-left">
+                        <p class="text-xs font-bold text-replay-accent uppercase tracking-widest mb-2">Official Corporate Identification</p>
+                        <h2 class="font-display text-3xl sm:text-4xl font-bold text-white mb-2">Corporate Registry &amp; Domain Association</h2>
+                        <p class="text-replay-textMuted text-base">Verified Italian corporate registration (Società a Responsabilità Limitata) and official web domain ownership details.</p>
+                    </div>
+
+                    <div class="bg-replay-card border border-replay-border p-8 md:p-12 rounded-[2rem] relative overflow-hidden shadow-2xl">
+                        <div class="absolute top-0 right-0 w-24 h-24 border-t border-r border-replay-accent/20 pointer-events-none"></div>
+                        <div class="absolute bottom-0 left-0 w-24 h-24 border-b border-l border-replay-accent/20 pointer-events-none"></div>
+
+                        <div class="flex flex-col md:flex-row md:items-center justify-between mb-10 pb-8 border-b border-replay-border relative z-10">
+                            <div>
+                                <p class="text-xs font-bold text-replay-accent uppercase tracking-widest mb-2">Legal Entity Name</p>
+                                <h3 class="text-2xl md:text-3xl font-display font-bold text-white uppercase tracking-wider leading-snug">REPLAY GAMES SRL</h3>
+                            </div>
+                            <div class="mt-4 md:mt-0 flex-shrink-0 md:ml-4">
+                                <div class="px-5 py-2.5 bg-emerald-950/50 border border-emerald-500/30 text-emerald-400 text-xs font-bold uppercase tracking-widest rounded-md flex items-center">
+                                    <span class="w-2 h-2 bg-emerald-400 rounded-full mr-2 shadow-[0_0_8px_rgba(74,222,128,0.8)]"></span> Active Italian Entity
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-10 relative z-10">
+                            <div class="space-y-6">
+                                <div>
+                                    <p class="text-xs font-bold text-replay-textMuted uppercase tracking-widest mb-2">D-U-N-S® Number</p>
+                                    <p class="text-xl font-mono text-white font-medium bg-replay-bg inline-block px-5 py-2.5 border border-replay-border rounded-md">339585821</p>
+                                </div>
+                                <div>
+                                    <p class="text-xs font-bold text-replay-textMuted uppercase tracking-widest mb-2">Official Domain &amp; Communications</p>
+                                    <div class="bg-replay-bg border border-replay-border rounded-lg p-4 space-y-2 font-mono text-sm">
+                                        <p class="text-replay-textWhite"><span class="text-replay-textMuted">Website:</span> https://replaygames.click</p>
+                                        <p class="text-replay-accent"><span class="text-replay-textMuted">Email:</span> <a href="mailto:admin@replaygames.click" class="hover:underline">admin@replaygames.click</a></p>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div>
+                                <p class="text-xs font-bold text-replay-textMuted uppercase tracking-widest mb-3">Registered Office Address (Sede Legale)</p>
+                                <div class="flex items-start bg-replay-bg border border-replay-border rounded-xl p-5">
+                                    <svg class="w-6 h-6 text-replay-accent mr-4 mt-1 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"></path><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"></path></svg>
+                                    <div>
+                                        <p class="text-lg text-white leading-relaxed font-medium">
+                                            VIA NAZIONALE DELLE PUGLIE 178<br>
+                                            CASORIA, 80026<br>
+                                            Italy
+                                        </p>
+                                        <p class="text-xs text-replay-textMuted mt-3">
+                                            Jurisdiction: Italian Republic • Registro delle Imprese di Napoli
+                                        </p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- ==================== SUPPORT VIEW ==================== -->
+        <div id="view-support" class="spa-view pt-12 pb-32 px-6">
+            <div class="max-w-7xl mx-auto">
+                <div class="mb-8">
+                    <a href="#home" class="inline-flex items-center text-xs font-bold text-replay-accent uppercase tracking-widest hover:text-white transition-colors">
+                        <svg class="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"></path></svg>
+                        Return to Studio Overview
+                    </a>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-12">
+                    <!-- Contact Form Side -->
+                    <div>
+                        <div class="mb-10">
+                            <h1 class="font-display text-4xl sm:text-5xl font-bold text-white mb-4">Technical Support &amp; Partner Portal</h1>
+                            <p class="text-replay-textMuted text-lg">Contact the REPLAY GAMES SRL engineering and studio operations desk in Casoria (Naples) for runtime licensing, TestFlight provisioning, technical support, or corporate inquiries.</p>
+                        </div>
+
+                        <div class="bg-replay-card border border-replay-border p-8 md:p-10 rounded-[2rem] shadow-2xl relative">
+                            <!-- Success Message Overlay -->
+                            <div id="formSuccess" class="hidden absolute inset-0 bg-replay-card/95 backdrop-blur-sm rounded-[2rem] flex flex-col items-center justify-center text-center p-8 z-20">
+                                <div class="w-16 h-16 bg-emerald-500/20 text-emerald-400 rounded-full flex items-center justify-center mb-6">
+                                    <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
+                                </div>
+                                <h3 class="font-display text-2xl font-bold text-white mb-2">Ticket Registered</h3>
+                                <p class="text-xs font-mono text-replay-accent mb-4" id="ticketRef">REF: RGNA-2026-8841</p>
+                                <p class="text-replay-textMuted text-sm max-w-md">Our engineering team has logged your request and typically responds within one business day (CET/CEST).</p>
+                                <button onclick="resetForm()" class="mt-6 px-6 py-2.5 border border-replay-border text-replay-textMuted hover:text-white rounded-full text-xs font-bold uppercase tracking-widest transition-colors">Submit Another Request</button>
+                            </div>
+
+                            <form id="supportForm" class="space-y-6">
+                                <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                                    <div>
+                                        <label class="block text-xs font-bold text-replay-textMuted uppercase tracking-widest mb-2">Contact Name</label>
+                                        <input type="text" name="name" required class="form-input" placeholder="Full Name">
+                                    </div>
+                                    <div>
+                                        <label class="block text-xs font-bold text-replay-textMuted uppercase tracking-widest mb-2">Business Email</label>
+                                        <input type="email" name="email" required class="form-input" placeholder="name@studio.eu">
+                                    </div>
+                                </div>
+                                <div>
+                                    <label class="block text-xs font-bold text-replay-textMuted uppercase tracking-widest mb-2">Inquiry Topic</label>
+                                    <select name="subject" class="form-input appearance-none">
+                                        <option>ReplayCore Metal Engine Licensing</option>
+                                        <option>CampaniaSpatial AR Kit TestFlight Access</option>
+                                        <option>ChronoStream Replay SDK Integration</option>
+                                        <option>Application Support &amp; Bug Report</option>
+                                        <option>Data Protection / EU GDPR Request</option>
+                                    </select>
+                                </div>
+                                <div>
+                                    <label class="block text-xs font-bold text-replay-textMuted uppercase tracking-widest mb-2">Technical Context</label>
+                                    <textarea name="message" rows="4" required class="form-input resize-none" placeholder="Include iOS/iPadOS version, device model, or integration requirements..."></textarea>
+                                </div>
+                                <button type="submit" id="formSubmitBtn" class="w-full py-4 bg-gradient-to-r from-replay-accent to-indigo-500 text-replay-bg font-bold tracking-widest uppercase text-xs rounded-xl hover:opacity-95 transition-all shadow-lg flex justify-center items-center">
+                                    Transmit Support Ticket
+                                </button>
+                            </form>
+                        </div>
+
+                        <div class="mt-8 p-6 bg-replay-card border border-replay-border rounded-2xl grid grid-cols-1 sm:grid-cols-2 gap-6">
+                            <div>
+                                <p class="text-xs font-bold text-replay-textMuted uppercase tracking-widest mb-1">Direct Engineering Desk</p>
+                                <a href="mailto:admin@replaygames.click" class="text-replay-accent hover:text-white transition-colors text-sm font-mono font-bold break-all">admin@replaygames.click</a>
+                                <p class="text-xs text-replay-textMuted mt-1">Mon–Fri, 09:30–18:30 CET/CEST</p>
+                            </div>
+                            <div>
+                                <p class="text-xs font-bold text-replay-textMuted uppercase tracking-widest mb-1">Registered Office</p>
+                                <p class="text-sm text-white font-medium">VIA NAZIONALE DELLE PUGLIE 178</p>
+                                <p class="text-xs text-replay-textMuted mt-1">80026 Casoria (NA), Italy</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- FAQ Side -->
+                    <div class="pt-2 lg:pt-10">
+                        <h3 class="font-display text-2xl font-bold text-white mb-6">Technical &amp; Distribution FAQ</h3>
+                        <div class="space-y-4">
+                            <!-- FAQ 1 -->
+                            <div class="border border-replay-border rounded-xl bg-replay-card overflow-hidden">
+                                <button class="faq-btn w-full px-6 py-5 text-left flex justify-between items-center focus:outline-none">
+                                    <span class="font-semibold text-white">How are REPLAY GAMES SRL builds and toolkits distributed?</span>
+                                    <svg class="w-5 h-5 text-replay-accent transition-transform duration-300 flex-shrink-0 ml-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                                </button>
+                                <div class="faq-content bg-replay-bg px-6">
+                                    <p class="text-replay-textMuted py-4 border-t border-replay-border text-sm leading-relaxed">
+                                        Interactive builds and partner SDKs are provisioned via Apple TestFlight for pre-release QA cohorts, Apple Business Manager for B2B exhibition and partner deployments, and native App Store distribution channels.
+                                    </p>
+                                </div>
+                            </div>
+
+                            <!-- FAQ 2 -->
+                            <div class="border border-replay-border rounded-xl bg-replay-card overflow-hidden">
+                                <button class="faq-btn w-full px-6 py-5 text-left flex justify-between items-center focus:outline-none">
+                                    <span class="font-semibold text-white">How does ChronoStream Replay SDK align with EU GDPR?</span>
+                                    <svg class="w-5 h-5 text-replay-accent transition-transform duration-300 flex-shrink-0 ml-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                                </button>
+                                <div class="faq-content bg-replay-bg px-6">
+                                    <p class="text-replay-textMuted py-4 border-t border-replay-border text-sm leading-relaxed">
+                                        Headquartered in Casoria, Italy (D-U-N-S® 339585821), our replay and synchronization services are designed in accordance with Regulation (EU) 2016/679 (GDPR) and Italian Legislative Decree 196/2003. Replay streams record deterministic controller/touch vectors and ephemeral session tokens without personal behavioral advertising trackers, encrypted via TLS 1.3 in transit.
+                                    </p>
+                                </div>
+                            </div>
+
+                            <!-- FAQ 3 -->
+                            <div class="border border-replay-border rounded-xl bg-replay-card overflow-hidden">
+                                <button class="faq-btn w-full px-6 py-5 text-left flex justify-between items-center focus:outline-none">
+                                    <span class="font-semibold text-white">What are the minimum Apple hardware requirements?</span>
+                                    <svg class="w-5 h-5 text-replay-accent transition-transform duration-300 flex-shrink-0 ml-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                                </button>
+                                <div class="faq-content bg-replay-bg px-6">
+                                    <p class="text-replay-textMuted py-4 border-t border-replay-border text-sm leading-relaxed">
+                                        ReplayCore Metal Engine titles support iOS 17.0 and iPadOS 17.0 or later on devices equipped with A14 Bionic or M-series Apple Silicon. LiDAR room-meshing features in CampaniaSpatial AR Kit require iPhone Pro or iPad Pro hardware.
+                                    </p>
+                                </div>
+                            </div>
+
+                            <!-- FAQ 4 -->
+                            <div class="border border-replay-border rounded-xl bg-replay-card overflow-hidden">
+                                <button class="faq-btn w-full px-6 py-5 text-left flex justify-between items-center focus:outline-none">
+                                    <span class="font-semibold text-white">Which 3D asset formats are ingested by your pipeline?</span>
+                                    <svg class="w-5 h-5 text-replay-accent transition-transform duration-300 flex-shrink-0 ml-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                                </button>
+                                <div class="faq-content bg-replay-bg px-6">
+                                    <p class="text-replay-textMuted py-4 border-t border-replay-border text-sm leading-relaxed">
+                                        Our asset conditioning pipeline natively ingests `.usdz`, `.usd`, `.glTF`, and `.fbx` hierarchies, compiling geometry buffers and ASTC-compressed PBR material maps directly into memory-mapped Metal archives.
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ==================== PRIVACY VIEW ==================== -->
+        <div id="view-privacy" class="spa-view pt-12 pb-32 px-6">
+            <div class="max-w-4xl mx-auto">
+                <div class="mb-6">
+                    <a href="#home" class="inline-flex items-center text-xs font-bold text-replay-accent uppercase tracking-widest hover:text-white transition-colors">
+                        <svg class="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"></path></svg>
+                        Return to Studio Overview
+                    </a>
+                </div>
+                <div class="bg-replay-card border border-replay-border p-10 md:p-16 rounded-[2rem] shadow-2xl">
+                    <h1 class="font-display text-3xl sm:text-4xl font-bold text-white mb-2">Privacy Policy</h1>
+                    <p class="text-replay-accent text-xs font-bold tracking-widest uppercase mb-10 pb-8 border-b border-replay-border">
+                        Effective Date: December 5, 2024 • REPLAY GAMES SRL (replaygames.click)
+                    </p>
+                    
+                    <div class="space-y-8 text-replay-textMuted text-base leading-relaxed">
+                        <p><strong>REPLAY GAMES SRL</strong> (D-U-N-S® Number: 339585821), with registered office at VIA NAZIONALE DELLE PUGLIE 178 CASORIA, 80026 Italy, acts as the Data Controller (Titolare del Trattamento) for personal data processed through <span class="text-white font-mono text-sm">replaygames.click</span> and our native iOS and iPadOS applications.</p>
+                        
+                        <div>
+                            <h3 class="text-xl font-display font-bold text-white mb-3">1. Application Telemetry &amp; Spatial Sensor Data</h3>
+                            <p>We practice strict data minimization. Spatial ARKit depth maps and LiDAR surface meshes utilized by our interactive software are processed locally on the user's Apple device and are not transmitted to external servers. Optional crash and frame-timing diagnostics contain only anonymized hardware model identifiers and OS build numbers.</p>
+                        </div>
+                        
+                        <div>
+                            <h3 class="text-xl font-display font-bold text-white mb-3">2. Support &amp; Partner Communications</h3>
+                            <p>Information voluntarily provided via our Technical Support &amp; Partner Portal or sent directly to <a href="mailto:admin@replaygames.click" class="text-replay-accent hover:underline">admin@replaygames.click</a> (such as contact name, business email, and technical inquiry details) is processed under Article 6(1)(b) and Article 6(1)(f) of Regulation (EU) 2016/679 (GDPR) solely to deliver technical support and manage partner licensing.</p>
+                        </div>
+
+                        <div>
+                            <h3 class="text-xl font-display font-bold text-white mb-3">3. European Data Sovereignty &amp; Data Subject Rights</h3>
+                            <p>Our data governance practices follow the EU General Data Protection Regulation (GDPR) and Italian Legislative Decree 196/2003 (as amended by D.Lgs. 101/2018). Users may exercise their rights of access, rectification, erasure, restriction, or portability under Articles 15–22 GDPR by contacting <a href="mailto:admin@replaygames.click" class="text-replay-accent hover:underline">admin@replaygames.click</a>, or lodge a complaint with the Italian Supervisory Authority (Garante per la protezione dei dati personali).</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ==================== TERMS VIEW ==================== -->
+        <div id="view-terms" class="spa-view pt-12 pb-32 px-6">
+            <div class="max-w-4xl mx-auto">
+                <div class="mb-6">
+                    <a href="#home" class="inline-flex items-center text-xs font-bold text-replay-accent uppercase tracking-widest hover:text-white transition-colors">
+                        <svg class="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"></path></svg>
+                        Return to Studio Overview
+                    </a>
+                </div>
+                <div class="bg-replay-card border border-replay-border p-10 md:p-16 rounded-[2rem] shadow-2xl">
+                    <h1 class="font-display text-3xl sm:text-4xl font-bold text-white mb-2">Terms of Service</h1>
+                    <p class="text-replay-accent text-xs font-bold tracking-widest uppercase mb-10 pb-8 border-b border-replay-border">
+                        Last Updated: December 5, 2024 • REPLAY GAMES SRL (replaygames.click)
+                    </p>
+                    
+                    <div class="space-y-8 text-replay-textMuted text-base leading-relaxed">
+                        <p>Accessing <span class="text-white font-mono text-sm">replaygames.click</span> or installing interactive software, SDKs, and spatial simulation utilities published by <strong>REPLAY GAMES SRL</strong> constitutes acceptance of these Terms of Service.</p>
+                        
+                        <div>
+                            <h3 class="text-xl font-display font-bold text-white mb-3">1. Software License &amp; Intellectual Property</h3>
+                            <p>Proprietary source code, Metal shaders, 3D visual assets, audio compositions, and runtime binaries remain the exclusive intellectual property of REPLAY GAMES SRL. Users and licensed partners receive a limited, non-exclusive, non-transferable license to execute the software on authorized Apple devices. Reverse engineering, decompilation, or unauthorized redistribution is prohibited except where expressly permitted by mandatory European Union law.</p>
+                        </div>
+                        
+                        <div>
+                            <h3 class="text-xl font-display font-bold text-white mb-3">2. Spatial &amp; Augmented Reality Safety</h3>
+                            <p>When operating ARKit-enabled features, users should remain attentive to physical surroundings, obstacles, and environmental hazards. Software services and TestFlight preview builds are provided on an "as-available" basis within the statutory warranty boundaries of applicable Italian and EU regulations.</p>
+                        </div>
+
+                        <div>
+                            <h3 class="text-xl font-display font-bold text-white mb-3">3. Governing Law &amp; Exclusive Jurisdiction</h3>
+                            <p>These Terms of Service are governed by and construed in accordance with the laws of the Italian Republic. Any dispute arising out of or relating to commercial licensing or corporate services provided by REPLAY GAMES SRL falls under the exclusive jurisdiction of the Courts of Naples / Napoli Nord (Foro competente), Italy.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Comprehensive Corporate Footer -->
+    <footer class="border-t border-replay-border bg-replay-bg px-6 py-16 mt-auto relative z-10">
+        <div class="max-w-7xl mx-auto">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10 pb-12 border-b border-replay-border">
+                <div class="lg:col-span-2">
+                    <span class="font-display font-bold text-white uppercase tracking-widest block mb-3 text-xl">REPLAY GAMES SRL</span>
+                    <p class="text-replay-textMuted text-sm leading-relaxed max-w-md mb-4">
+                        Casoria-based interactive 3D entertainment engineering, deterministic state-replay middleware, and native Apple Silicon software studio.
+                    </p>
+                    <p class="text-xs font-mono text-replay-textMuted">
+                        D-U-N-S® Number: <span class="text-white">339585821</span> • Domain: <span class="text-replay-accent">replaygames.click</span>
+                    </p>
+                </div>
+
+                <div>
+                    <h4 class="text-xs font-bold text-white uppercase tracking-widest mb-4">Registered Office</h4>
+                    <p class="text-sm text-replay-textMuted leading-relaxed">
+                        VIA NAZIONALE DELLE PUGLIE 178<br>
+                        CASORIA, 80026<br>
+                        Italy
+                    </p>
+                    <a href="mailto:admin@replaygames.click" class="inline-block mt-3 text-xs font-mono text-replay-accent hover:underline">admin@replaygames.click</a>
+                </div>
+
+                <div>
+                    <h4 class="text-xs font-bold text-white uppercase tracking-widest mb-4">Navigation &amp; Legal</h4>
+                    <ul class="space-y-2.5 text-sm">
+                        <li><a href="#about" class="nav-scroll-link text-replay-textMuted hover:text-white transition-colors">Studio Practice</a></li>
+                        <li><a href="#projects" class="nav-scroll-link text-replay-textMuted hover:text-white transition-colors">Software Suite</a></li>
+                        <li><a href="#support" class="text-replay-textMuted hover:text-white transition-colors">Technical Support</a></li>
+                        <li><a href="#privacy" class="text-replay-textMuted hover:text-white transition-colors">Privacy Policy</a></li>
+                        <li><a href="#terms" class="text-replay-textMuted hover:text-white transition-colors">Terms of Service</a></li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="pt-8 flex flex-col sm:flex-row justify-between items-center text-xs text-replay-textMuted font-mono gap-4">
+                <span>&copy; <span id="currentYear">2026</span> REPLAY GAMES SRL. All rights reserved.</span>
+                <span>Registered in Italy • Via Nazionale delle Puglie 178, 80026 Casoria (NA)</span>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Interactive Scripts (Routing, Section Scroll, Portfolio Filter, FAQ, Form Sim, Year) -->
+    <script>
+        // 1. Dynamic Year
+        document.getElementById('currentYear').textContent = new Date().getFullYear();
+
+        // 2. Hybrid SPA View Routing & In-Page Section Scrolling
+        const pageViews = ['home', 'support', 'privacy', 'terms'];
+        const homeSections = ['about', 'services', 'projects', 'registry'];
+
+        function route() {
+            let hash = (window.location.hash || '#home').substring(1);
+            if (!hash) hash = 'home';
+
+            if (pageViews.includes(hash)) {
+                document.querySelectorAll('.spa-view').forEach(view => view.classList.remove('active'));
+                const targetView = document.getElementById('view-' + hash);
+                if (targetView) {
+                    targetView.classList.add('active');
+                    window.scrollTo({ top: 0, behavior: 'smooth' });
+                }
+            } else if (homeSections.includes(hash)) {
+                document.querySelectorAll('.spa-view').forEach(view => view.classList.remove('active'));
+                document.getElementById('view-home').classList.add('active');
+                const section = document.getElementById(hash);
+                if (section) {
+                    setTimeout(() => {
+                        section.scrollIntoView({ behavior: 'smooth' });
+                    }, 50);
+                }
+            } else {
+                document.querySelectorAll('.spa-view').forEach(view => view.classList.remove('active'));
+                document.getElementById('view-home').classList.add('active');
+            }
+        }
+        window.addEventListener('hashchange', route);
+        window.addEventListener('DOMContentLoaded', route);
+
+        // 3. Mobile Menu Toggle
+        const btn = document.getElementById('mobileMenuBtn');
+        const menu = document.getElementById('mobileMenu');
+        btn.addEventListener('click', () => menu.classList.toggle('hidden'));
+        document.querySelectorAll('#mobileMenu a').forEach(link => {
+            link.addEventListener('click', () => menu.classList.add('hidden'));
+        });
+
+        // 4. Portfolio Category Filter
+        const filterBtns = document.querySelectorAll('.filter-btn');
+        const projectCards = document.querySelectorAll('.project-card');
+
+        filterBtns.forEach(button => {
+            button.addEventListener('click', () => {
+                filterBtns.forEach(b => {
+                    b.classList.remove('active');
+                    b.classList.add('text-replay-textMuted');
+                });
+                button.classList.add('active');
+                button.classList.remove('text-replay-textMuted');
+
+                const filter = button.getAttribute('data-filter');
+                projectCards.forEach(card => {
+                    if (filter === 'all' || card.getAttribute('data-category') === filter) {
+                        card.style.display = 'flex';
+                    } else {
+                        card.style.display = 'none';
+                    }
+                });
+            });
+        });
+
+        // 5. FAQ Accordion Logic
+        document.querySelectorAll('.faq-btn').forEach(button => {
+            button.addEventListener('click', () => {
+                const content = button.nextElementSibling;
+                const icon = button.querySelector('svg');
+                
+                if (content.style.maxHeight) {
+                    content.style.maxHeight = null;
+                    icon.style.transform = 'rotate(0deg)';
+                } else {
+                    content.style.maxHeight = content.scrollHeight + "px";
+                    icon.style.transform = 'rotate(180deg)';
+                }
+            });
+        });
+
+        // 6. Form Simulation Logic
+        const contactForm = document.getElementById('supportForm');
+        const formSubmitBtn = document.getElementById('formSubmitBtn');
+        const formSuccess = document.getElementById('formSuccess');
+        const ticketRef = document.getElementById('ticketRef');
+
+        if (contactForm) {
+            contactForm.addEventListener('submit', (e) => {
+                e.preventDefault();
+                const originalText = formSubmitBtn.innerHTML;
+                
+                formSubmitBtn.innerHTML = '<svg class="animate-spin -ml-1 mr-3 h-5 w-5 text-replay-bg inline-block" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"><circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle><path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path></svg> Processing...';
+                
+                setTimeout(() => {
+                    const randCode = Math.floor(1000 + Math.random() * 9000);
+                    if (ticketRef) {
+                        ticketRef.textContent = 'REF: RGNA-' + new Date().getFullYear() + '-' + randCode;
+                    }
+                    contactForm.reset();
+                    formSubmitBtn.innerHTML = originalText;
+                    contactForm.style.opacity = '0';
+                    setTimeout(() => {
+                        contactForm.classList.add('hidden');
+                        contactForm.style.opacity = '1';
+                        formSuccess.classList.remove('hidden');
+                    }, 300);
+                }, 1200);
+            });
+        }
+
+        window.resetForm = function() {
+            formSuccess.classList.add('hidden');
+            contactForm.classList.remove('hidden');
+        };
+    </script>
+</body>
+</html>
